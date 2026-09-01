@@ -46,7 +46,20 @@ Cada push passa a gerar um deploy automaticamente.
 
 Nesse caso, remova `site/` do versionamento e adicione-o ao `.gitignore`.
 
-## Opção 2 — CLI
+## Opção 2 — Preview em arquivo único (sem deploy)
+
+Para revisão e aprovação do conteúdo antes de qualquer publicação, `build_preview.py`
+empacota as 11 páginas em um HTML único com roteamento por hash:
+
+```bash
+python3 build_preview.py   # -> preview/clinica-daniel-lerario.html
+```
+
+Reaproveita as mesmas fontes de `build.py`, então o preview nunca diverge do site.
+Serve para enviar ao médico responsável e destravar a aprovação clínica, que é o
+pré-requisito real do lançamento.
+
+## Opção 3 — CLI
 
 ```bash
 npx wrangler pages deploy site --project-name=clinica-daniel-lerario

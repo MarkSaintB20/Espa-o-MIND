@@ -52,6 +52,7 @@ ver **[DEPLOY.md](DEPLOY.md)**.
 
 ```bash
 python3 build.py                      # regenera site/
+python3 build_preview.py              # preview em arquivo único
 python3 -m http.server --directory site
 ```
 
