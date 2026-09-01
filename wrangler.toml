@@ -1,0 +1,12 @@
+# Configuração do Cloudflare Pages.
+#
+# O diretório `site/` é versionado já construído, de modo que o deploy não
+# depende de nenhuma etapa de build no Cloudflare. Para regenerá-lo localmente
+# após editar `src/`, rode:  python3 build.py
+#
+# Deploy manual pela CLI:
+#   npx wrangler pages deploy site --project-name=clinica-daniel-lerario
+
+name = "clinica-daniel-lerario"
+pages_build_output_dir = "site"
+compatibility_date = "2026-09-01"

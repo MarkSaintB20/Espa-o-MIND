@@ -36,6 +36,27 @@ validar também no **Rich Results Test** e no **Schema Markup Validator**.
 
 ---
 
+## O site
+
+O site está implementado e pronto para deploy no Cloudflare Pages —
+ver **[DEPLOY.md](DEPLOY.md)**.
+
+| | |
+|---|---|
+| Gerador | `build.py` — Python puro, sem dependências |
+| Fonte | `src/styles.css` + `src/pages/*.html` |
+| Saída publicada | `site/` (versionada; deploy sem etapa de build) |
+| Páginas | 11 |
+| Peso total | 268 KB, sem JavaScript de terceiros |
+| Indexação | bloqueada até a aprovação médica (ver DEPLOY.md) |
+
+```bash
+python3 build.py                      # regenera site/
+python3 -m http.server --directory site
+```
+
+---
+
 ## Estrutura do site planejado
 
 ```
