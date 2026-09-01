@@ -1,0 +1,50 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.clinicadaniellerario.com.br/#faq",
+  "inLanguage": "pt-BR",
+  "isPartOf": { "@id": "https://www.clinicadaniellerario.com.br/#website" },
+  "about": { "@id": "https://www.clinicadaniellerario.com.br/#daniel-lerario" },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quando procurar um endocrinologista?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Procure um endocrinologista quando houver ganho de peso persistente, dificuldade de emagrecer, exames alterados de glicemia, colesterol ou hormônios, cansaço sem explicação, alterações menstruais, queda de cabelo ou histórico familiar de diabetes, obesidade e doença da tireoide. Também é indicado quando outro médico identifica alteração metabólica ou hormonal em um exame de rotina e encaminha para investigação especializada. Não é necessário esperar que os sintomas se agravem: quanto mais cedo a causa é identificada, mais amplas são as opções de tratamento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que o endocrinologista trata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O endocrinologista trata doenças das glândulas e do metabolismo: diabetes, obesidade, síndrome metabólica, alterações da tireoide, do colesterol e dos triglicérides, distúrbios hormonais, osteoporose e alterações das glândulas suprarrenal e hipófise. Na prática do Dr. Daniel Lerario, a atuação concentra-se em obesidade, diabetes, resistência à insulina, síndrome metabólica e avaliação metabólica preventiva, com atenção especial ao risco cardiovascular associado a essas condições."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual a diferença entre endocrinologista e nutrólogo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Endocrinologia e Nutrologia são especialidades médicas distintas, ambas reconhecidas pelo Conselho Federal de Medicina. O endocrinologista investiga e trata as doenças das glândulas e do metabolismo — como diabetes e obesidade —, enquanto o nutrólogo concentra-se nas repercussões clínicas da nutrição. As áreas se aproximam no cuidado do paciente com obesidade e frequentemente se complementam. A escolha depende do quadro clínico e, em muitos casos, o acompanhamento conjunto — incluindo nutricionista e profissional de educação física — é o mais adequado."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como é a primeira consulta com o Dr. Daniel Lerario?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A primeira consulta é dedicada à história clínica completa: histórico de peso, alimentação, sono, rotina, uso de medicamentos, antecedentes familiares e tratamentos já realizados. Em seguida, são feitos o exame físico e a avaliação dos exames trazidos pelo paciente. A partir dessa avaliação, define-se a necessidade de exames complementares e constrói-se o plano terapêutico inicial, sempre discutido com o paciente. Recomenda-se levar exames laboratoriais e de imagem recentes, a lista de medicamentos em uso e relatórios de tratamentos anteriores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O endocrinologista acompanha pacientes que fizeram cirurgia bariátrica?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. O acompanhamento endocrinológico é parte do cuidado antes e depois da cirurgia bariátrica: no preparo pré-operatório, com avaliação e compensação das condições metabólicas, e no seguimento pós-operatório, com monitoramento nutricional, hormonal e de peso. Esse seguimento é especialmente relevante nos casos de reganho de peso após a cirurgia e na prevenção de deficiências nutricionais — situações que exigem investigação clínica dirigida, e não apenas ajuste de dieta."
+      }
+    }
+  ]
+}

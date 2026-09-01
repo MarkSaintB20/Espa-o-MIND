@@ -1,0 +1,57 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalWebPage",
+      "@id": "https://www.clinicadaniellerario.com.br/areas-de-atuacao/obesidade#webpage",
+      "url": "https://www.clinicadaniellerario.com.br/areas-de-atuacao/obesidade",
+      "name": "Tratamento Clínico da Obesidade em São Paulo",
+      "description": "Tratamento clínico da obesidade com investigação das causas e plano individualizado. Acompanhamento pré e pós-cirurgia bariátrica em São Paulo.",
+      "inLanguage": "pt-BR",
+      "isPartOf": { "@id": "https://www.clinicadaniellerario.com.br/#website" },
+      "about": { "@id": "https://www.clinicadaniellerario.com.br/areas-de-atuacao/obesidade#condicao" },
+      "audience": { "@type": "Patient" },
+      "specialty": "https://schema.org/Endocrine",
+      "lastReviewed": "[AAAA-MM-DD]",
+      "reviewedBy": { "@id": "https://www.clinicadaniellerario.com.br/#daniel-lerario" },
+      "author": { "@id": "https://www.clinicadaniellerario.com.br/#daniel-lerario" },
+      "publisher": { "@id": "https://www.clinicadaniellerario.com.br/#clinica" },
+      "mainContentOfPage": {
+        "@type": "WebPageElement",
+        "cssSelector": "main"
+      }
+    },
+    {
+      "@type": "MedicalCondition",
+      "@id": "https://www.clinicadaniellerario.com.br/areas-de-atuacao/obesidade#condicao",
+      "name": "Obesidade",
+      "alternateName": ["Obesidade clínica", "Doença crônica do peso corporal"],
+      "description": "Doença crônica, multifatorial e recidivante, caracterizada pelo acúmulo excessivo de gordura corporal com repercussões metabólicas, cardiovasculares e osteoarticulares.",
+      "associatedAnatomy": {
+        "@type": "SuperficialAnatomy",
+        "name": "Tecido adiposo"
+      },
+      "riskFactor": [
+        { "@type": "MedicalRiskFactor", "name": "Predisposição genética" },
+        { "@type": "MedicalRiskFactor", "name": "Sedentarismo" },
+        { "@type": "MedicalRiskFactor", "name": "Privação e má qualidade do sono" },
+        { "@type": "MedicalRiskFactor", "name": "Uso de medicamentos com potencial de ganho de peso" },
+        { "@type": "MedicalRiskFactor", "name": "Fatores psicológicos, sociais e ambientais" }
+      ],
+      "possibleComplication": "Diabetes mellitus tipo 2, síndrome metabólica, dislipidemia, hipertensão arterial, esteatose hepática, apneia obstrutiva do sono e aumento do risco cardiovascular.",
+      "possibleTreatment": [
+        {
+          "@type": "MedicalTherapy",
+          "name": "Tratamento clínico individualizado da obesidade",
+          "description": "Plano terapêutico construído a partir da investigação das causas, envolvendo mudança de estilo de vida com suporte clínico, tratamento medicamentoso quando indicado e acompanhamento multiprofissional de longo prazo."
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "Acompanhamento endocrinológico pré e pós-cirurgia bariátrica",
+          "description": "Preparo pré-operatório com compensação das condições metabólicas e seguimento pós-operatório com monitoramento nutricional, hormonal e da evolução do peso."
+        }
+      ],
+      "relevantSpecialty": "https://schema.org/Endocrine"
+    }
+  ]
+}

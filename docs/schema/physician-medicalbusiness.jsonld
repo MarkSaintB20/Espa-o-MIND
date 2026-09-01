@@ -1,0 +1,199 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.clinicadaniellerario.com.br/#website",
+      "url": "https://www.clinicadaniellerario.com.br/",
+      "name": "Clínica Daniel Lerario",
+      "description": "Endocrinologia, Metabologia, Obesidade e Síndrome Metabólica em São Paulo",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://www.clinicadaniellerario.com.br/#clinica" }
+    },
+    {
+      "@type": ["MedicalClinic", "MedicalBusiness"],
+      "@id": "https://www.clinicadaniellerario.com.br/#clinica",
+      "name": "Clínica Daniel Lerario",
+      "url": "https://www.clinicadaniellerario.com.br/",
+      "description": "Clínica de Endocrinologia e Metabologia em São Paulo, com atuação em obesidade, diabetes, resistência à insulina, síndrome metabólica e avaliação metabólica preventiva.",
+      "medicalSpecialty": "https://schema.org/Endocrine",
+      "telephone": "[TELEFONE +55 11 0000-0000]",
+      "email": "[E-MAIL]",
+      "image": "https://www.clinicadaniellerario.com.br/img/clinica-daniel-lerario.jpg",
+      "logo": "https://www.clinicadaniellerario.com.br/img/logo-clinica-daniel-lerario.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "[LOGRADOURO, NÚMERO, CONJUNTO]",
+        "addressLocality": "São Paulo",
+        "addressRegion": "SP",
+        "postalCode": "[CEP]",
+        "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "[LATITUDE]",
+        "longitude": "[LONGITUDE]"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "[08:00]",
+          "closes": "[18:00]"
+        }
+      ],
+      "areaServed": {
+        "@type": "City",
+        "name": "São Paulo"
+      },
+      "availableService": [
+        {
+          "@type": "MedicalTherapy",
+          "name": "Tratamento clínico da obesidade",
+          "url": "https://www.clinicadaniellerario.com.br/areas-de-atuacao/obesidade"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "Tratamento de diabetes e resistência à insulina",
+          "url": "https://www.clinicadaniellerario.com.br/areas-de-atuacao/diabetes"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "Tratamento da síndrome metabólica",
+          "url": "https://www.clinicadaniellerario.com.br/areas-de-atuacao/sindrome-metabolica"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Check-up metabólico",
+          "url": "https://www.clinicadaniellerario.com.br/areas-de-atuacao/check-up-metabolico"
+        },
+        {
+          "@type": "MedicalTherapy",
+          "name": "Acompanhamento endocrinológico pré e pós-cirurgia bariátrica",
+          "url": "https://www.clinicadaniellerario.com.br/areas-de-atuacao/obesidade"
+        }
+      ],
+      "sameAs": ["https://www.instagram.com/clinicadaniellerario"],
+      "founder": { "@id": "https://www.clinicadaniellerario.com.br/#daniel-lerario" },
+      "employee": { "@id": "https://www.clinicadaniellerario.com.br/#daniel-lerario" }
+    },
+    {
+      "@type": "Physician",
+      "@id": "https://www.clinicadaniellerario.com.br/#daniel-lerario",
+      "name": "Dr. Daniel Lerario",
+      "givenName": "Daniel",
+      "familyName": "Lerario",
+      "honorificPrefix": "Dr.",
+      "jobTitle": "Médico Endocrinologista e Metabologista",
+      "url": "https://www.clinicadaniellerario.com.br/sobre",
+      "image": "https://www.clinicadaniellerario.com.br/img/dr-daniel-lerario.jpg",
+      "description": "Médico endocrinologista e metabologista com mais de 30 anos de formação e prática clínica. Mestre (1999) e Doutor (2000) pela Escola Paulista de Medicina – UNIFESP, ex-professor de Endocrinologia da Faculdade de Medicina do ABC e coordenador do Curso Anual de Atualização em Obesidade do Hospital Israelita Albert Einstein.",
+      "medicalSpecialty": "https://schema.org/Endocrine",
+      "gender": "Male",
+      "nationality": { "@type": "Country", "name": "Brasil" },
+      "worksFor": { "@id": "https://www.clinicadaniellerario.com.br/#clinica" },
+      "workLocation": { "@id": "https://www.clinicadaniellerario.com.br/#clinica" },
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "name": "CRM-SP",
+          "value": "[CRM-SP 00000]"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "RQE - Endocrinologia e Metabologia",
+          "value": "[RQE 00000]"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "RQE - Clínica Médica",
+          "value": "[RQE 00000]"
+        }
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Faculdade de Medicina do ABC",
+          "description": "Graduação em Medicina (1993)"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Escola Paulista de Medicina – Universidade Federal de São Paulo (UNIFESP)",
+          "description": "Residência em Clínica Médica (1994), Residência em Endocrinologia e Metabologia (1995–1996), Mestrado (1999) e Doutorado (2000)"
+        }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Mestre em Endocrinologia",
+          "educationalLevel": "Mestrado",
+          "recognizedBy": {
+            "@type": "CollegeOrUniversity",
+            "name": "Escola Paulista de Medicina – UNIFESP"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Doutor em Endocrinologia",
+          "educationalLevel": "Doutorado",
+          "recognizedBy": {
+            "@type": "CollegeOrUniversity",
+            "name": "Escola Paulista de Medicina – UNIFESP"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "Título de Especialista em Endocrinologia e Metabologia",
+          "recognizedBy": {
+            "@type": "MedicalOrganization",
+            "name": "Sociedade Brasileira de Endocrinologia e Metabologia (SBEM)"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "Título de Especialista em Clínica Médica",
+          "recognizedBy": {
+            "@type": "MedicalOrganization",
+            "name": "Sociedade Brasileira de Clínica Médica (SBCM)"
+          }
+        }
+      ],
+      "memberOf": [
+        {
+          "@type": "MedicalOrganization",
+          "name": "Sociedade Brasileira de Endocrinologia e Metabologia (SBEM)"
+        },
+        {
+          "@type": "MedicalOrganization",
+          "name": "Sociedade Brasileira de Diabetes (SBD)"
+        },
+        {
+          "@type": "MedicalOrganization",
+          "name": "Associação Brasileira para o Estudo da Obesidade e da Síndrome Metabólica (ABESO)"
+        }
+      ],
+      "knowsAbout": [
+        "Endocrinologia",
+        "Metabologia",
+        "Obesidade",
+        "Tratamento clínico da obesidade",
+        "Acompanhamento pré e pós-cirurgia bariátrica",
+        "Diabetes mellitus tipo 2",
+        "Pré-diabetes",
+        "Resistência à insulina",
+        "Síndrome metabólica",
+        "Dislipidemia",
+        "Prevenção cardiovascular metabólica",
+        "Check-up metabólico"
+      ],
+      "knowsLanguage": [
+        { "@type": "Language", "name": "Português", "alternateName": "pt-BR" }
+      ],
+      "sameAs": ["https://www.instagram.com/clinicadaniellerario"]
+    }
+  ]
+}
