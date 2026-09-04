@@ -1181,26 +1181,47 @@ function buildPdf(){
 
 const embutido = (() => { try { return window.self !== window.top; } catch(e){ return true; } })();
 
-function downloadPdf(){
-  const doc = buildPdf();
-  if (doc){
-    doc.save(fileName("pdf"));
-    // Dentro de iframes (pré-visualizações e embeds) o download é bloqueado pelo sandbox:
-    // abrimos o PDF em outra aba para que ainda seja possível salvar.
-    if (embutido){
-      try { window.open(doc.output("bloburl"), "_blank"); } catch(e){}
+/* Quando a página roda dentro do claude.ai, o download passa pelo host (o
+   sandbox bloqueia salvamentos iniciados pela própria página). Fora dele,
+   o caminho normal de âncora continua valendo. */
+const salvamentoDoHost = (window.claude && typeof window.claude.use === "function")
+  ? window.claude.use("downloads").catch(() => null)
+  : Promise.resolve(null);
+
+async function entregarArquivo(nome, blob){
+  const host = await salvamentoDoHost;
+  if (host){
+    try{
+      await host.save({ filename: nome, data: blob });
+      return true;
+    }catch(err){
+      if (err && err.code === "declined") return false;
+      if (err && ["rate_limited","bad_request","rejected_extension"].includes(err.code)){
+        toast("Não foi possível salvar o arquivo agora. Tente novamente.", "err");
+        return false;
+      }
+      // demais casos: segue para o download comum
     }
-    return true;
   }
-  // Sem a biblioteca de PDF: entrega o briefing em texto e abre a impressão
-  const blob = new Blob([fullText()], {type:"text/plain;charset=utf-8"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = fileName("txt");
+  a.download = nome;
   document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  toast("Gerador de PDF indisponível. Baixamos o briefing em .txt — use Ctrl+P para salvar em PDF.", "err");
-  return false;
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  if (!host && embutido){
+    // Em iframes o download é inerte: abrimos o arquivo em outra aba para salvar.
+    try { window.open(URL.createObjectURL(blob), "_blank"); } catch(e){}
+  }
+  return true;
+}
+
+/* Devolve "pdf", "txt" (sem a biblioteca) ou "cancelado" (viewer recusou). */
+async function downloadPdf(){
+  const doc = buildPdf();
+  if (doc) return (await entregarArquivo(fileName("pdf"), doc.output("blob"))) ? "pdf" : "cancelado";
+  const ok = await entregarArquivo(fileName("txt"), new Blob([fullText()], {type:"text/plain;charset=utf-8"}));
+  if (ok) toast("Gerador de PDF indisponível. Baixamos o briefing em .txt — use Ctrl+P para salvar em PDF.", "err");
+  return ok ? "txt" : "cancelado";
 }
 
 /* ============================================================
@@ -1210,7 +1231,7 @@ function whatsappUrl(){
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(whatsappText())}`;
 }
 
-function submitBriefing(){
+async function submitBriefing(){
   const pend = validateAll();
   if (pend.length){
     renderReview();
@@ -1218,19 +1239,26 @@ function submitBriefing(){
     $("#revAlert").scrollIntoView({behavior:"smooth", block:"center"});
     return;
   }
-  const ok = downloadPdf();
   const url = whatsappUrl();
-  const win = window.open(url, "_blank");
+  const win = window.open(url, "_blank");   // ainda dentro do clique, para não ser bloqueado
   if (win) win.opener = null;
   sent = true;
 
+  const arquivo = await downloadPdf();
+  const abrir = `<a href="${url}" target="_blank" rel="noopener" style="color:var(--zap);font-weight:700">`;
+
   if (!win){
-    $("#sendNote").innerHTML = `O navegador bloqueou a abertura automática. <a href="${url}" target="_blank" rel="noopener" style="color:var(--zap);font-weight:700">Toque aqui para abrir o WhatsApp</a> e anexe o PDF baixado.`;
+    $("#sendNote").innerHTML = `O navegador bloqueou a abertura automática. ${abrir}Toque aqui para abrir o WhatsApp</a> e anexe o arquivo baixado.`;
     toast("Permita pop-ups ou use o link que apareceu abaixo dos botões.", "err");
-  } else {
-    $("#sendNote").innerHTML = `Briefing enviado. ${ok ? "O PDF foi baixado no dispositivo" : "O arquivo do briefing foi baixado"} — anexe o arquivo na conversa do WhatsApp para nossa equipe receber tudo. <a href="${url}" target="_blank" rel="noopener" style="color:var(--zap);font-weight:700">Reabrir o WhatsApp</a>`;
-    toast("PDF baixado e WhatsApp aberto. Anexe o arquivo na conversa.", "ok");
+    return;
   }
+  if (arquivo === "cancelado"){
+    $("#sendNote").innerHTML = `WhatsApp aberto, mas o arquivo não foi salvo. Use o botão "Baixar somente o PDF" e anexe o arquivo na conversa. ${abrir}Reabrir o WhatsApp</a>`;
+    toast("WhatsApp aberto. O download do PDF foi cancelado.", "err");
+    return;
+  }
+  $("#sendNote").innerHTML = `Briefing enviado. ${arquivo === "pdf" ? "O PDF foi baixado no dispositivo" : "O arquivo do briefing foi baixado"} — anexe o arquivo na conversa do WhatsApp para nossa equipe receber tudo. ${abrir}Reabrir o WhatsApp</a>`;
+  toast("Arquivo baixado e WhatsApp aberto. Anexe o arquivo na conversa.", "ok");
 }
 
 /* ============================================================
@@ -1288,7 +1316,7 @@ function bind(){
   });
 
   $("#btnSend").addEventListener("click", submitBriefing);
-  $("#btnPdf").addEventListener("click", () => { if (downloadPdf()) toast("PDF gerado com as respostas atuais.", "ok"); });
+  $("#btnPdf").addEventListener("click", async () => { if (await downloadPdf() === "pdf") toast("PDF gerado com as respostas atuais.", "ok"); });
 
   $("#btnCopy").addEventListener("click", async () => {
     const txt = fullText();
