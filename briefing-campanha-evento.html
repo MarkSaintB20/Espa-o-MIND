@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing de Convite para Evento</title>
+<meta name="description" content="Formulário de briefing para campanha automatizada de convite para evento via base de leads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --font-display:'Sora','Segoe UI',system-ui,sans-serif;
+  --font-body:'Manrope','Segoe UI',system-ui,sans-serif;
+
+  --bg:hsl(32,28%,96%);
+  --bg-2:hsl(32,24%,92%);
+  --surface:#fff;
+  --surface-2:hsl(32,30%,98%);
+  --ink:hsl(24,18%,12%);
+  --ink-2:hsl(24,10%,36%);
+  --ink-3:hsl(24,8%,55%);
+  --border:hsl(30,18%,87%);
+  --border-2:hsl(30,16%,78%);
+
+  --accent:hsl(14,84%,52%);
+  --accent-dark:hsl(14,76%,44%);
+  --accent-soft:hsl(14,88%,96%);
+  --teal:hsl(188,62%,28%);
+  --teal-soft:hsl(188,45%,94%);
+  --zap:hsl(145,63%,38%);
+  --zap-dark:hsl(145,63%,31%);
+
+  --ok:hsl(145,55%,36%);
+  --warn:hsl(38,92%,45%);
+  --err:hsl(2,72%,50%);
+  --err-bg:hsl(2,80%,97%);
+
+  --xs:.25rem; --sm:.5rem; --md:1rem; --lg:1.5rem; --xl:2rem; --xxl:3rem;
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:20px; --r-full:999px;
+
+  --sh-sm:0 1px 2px hsla(24,20%,20%,.06);
+  --sh-md:0 4px 14px hsla(24,20%,20%,.08);
+  --sh-lg:0 18px 40px hsla(24,20%,20%,.13);
+
+  --t-fast:140ms ease;
+  --t:240ms cubic-bezier(.4,0,.2,1);
+
+  --text-xs:clamp(.7rem,.66rem + .2vw,.76rem);
+  --text-sm:clamp(.8rem,.77rem + .2vw,.875rem);
+  --text-base:clamp(.92rem,.88rem + .2vw,1rem);
+  --text-lg:clamp(1.02rem,.98rem + .25vw,1.12rem);
+  --text-xl:clamp(1.15rem,1.05rem + .5vw,1.3rem);
+  --text-2xl:clamp(1.35rem,1.15rem + 1vw,1.6rem);
+  --text-3xl:clamp(1.6rem,1.25rem + 1.8vw,2.1rem);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(hsla(14,84%,52%,.05) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.22;margin:0;letter-spacing:-.015em}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid hsla(14,84%,52%,.45);outline-offset:2px;border-radius:4px}
+
+/* ---------- Cabeçalho ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:hsla(32,28%,96%,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-in{max-width:1180px;margin:0 auto;padding:.7rem var(--md);display:flex;align-items:center;gap:var(--md);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+.brand-mark{
+  width:36px;height:36px;flex:none;border-radius:11px;
+  background:linear-gradient(140deg,var(--accent),hsl(24,88%,58%));
+  color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:.95rem;
+  box-shadow:0 4px 12px hsla(14,84%,52%,.32);
+}
+.brand-txt strong{display:block;font-family:var(--font-display);font-size:var(--text-sm);font-weight:600;letter-spacing:-.01em}
+.brand-txt span{display:block;font-size:var(--text-xs);color:var(--ink-3)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+.save-chip{
+  display:inline-flex;align-items:center;gap:.4rem;font-size:var(--text-xs);color:var(--ink-3);
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-full);padding:.3rem .7rem;
+  transition:var(--t);white-space:nowrap;
+}
+.save-chip.on{color:var(--ok);border-color:hsla(145,55%,36%,.35);background:hsla(145,55%,36%,.07)}
+.save-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.progress-wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 var(--md) .65rem}
+.progress-meta{display:flex;justify-content:space-between;font-size:var(--text-xs);color:var(--ink-3);margin-bottom:.3rem;font-variant-numeric:tabular-nums}
+.progress-track{height:6px;border-radius:var(--r-full);background:var(--bg-2);overflow:hidden}
+.progress-bar{height:100%;width:0;border-radius:var(--r-full);background:linear-gradient(90deg,var(--accent),hsl(24,90%,58%));transition:width var(--t)}
+
+/* ---------- Layout ---------- */
+.shell{max-width:1180px;margin:0 auto;padding:var(--lg) var(--md) var(--xxl);display:grid;gap:var(--lg);grid-template-columns:1fr}
+@media (min-width:1024px){.shell{grid-template-columns:250px 1fr;align-items:start;gap:var(--xl)}}
+.shell>*{min-width:0}
+
+.stepnav{position:sticky;top:96px}
+.stepnav-title{font-size:var(--text-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin:0 0 .6rem .2rem}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:.35rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:.35rem;max-width:100%}
+@media (min-width:1024px){.steps{flex-direction:column;overflow:visible;max-height:calc(100vh - 160px);overflow-y:auto;padding-right:.3rem}}
+.step{
+  display:flex;align-items:center;gap:.55rem;padding:.5rem .7rem;border-radius:var(--r-md);
+  background:transparent;border:1px solid transparent;cursor:pointer;text-align:left;
+  font-size:var(--text-sm);color:var(--ink-2);white-space:nowrap;transition:var(--t);width:100%;
+}
+@media (max-width:1023px){.step{white-space:nowrap;width:auto;background:var(--surface);border-color:var(--border)}}
+.step:hover{background:var(--surface);border-color:var(--border);color:var(--ink)}
+.step[aria-current="true"]{background:var(--surface);border-color:var(--accent);color:var(--ink);font-weight:600;box-shadow:var(--sh-sm)}
+.step-num{
+  width:23px;height:23px;flex:none;border-radius:50%;display:grid;place-items:center;
+  font-size:.7rem;font-weight:700;background:var(--bg-2);color:var(--ink-2);font-family:var(--font-display);
+}
+.step[aria-current="true"] .step-num{background:var(--accent);color:#fff}
+.step.done .step-num{background:hsla(145,55%,36%,.15);color:var(--ok)}
+.step.done[aria-current="true"] .step-num{background:var(--accent);color:#fff}
+.step-lbl{overflow:hidden;text-overflow:ellipsis}
+@media (min-width:1024px){.step-lbl{white-space:normal;line-height:1.3}}
+
+/* ---------- Cartões ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-sm)}
+.intro{padding:var(--lg);margin-bottom:var(--lg);border-left:4px solid var(--accent)}
+.intro.recolhida{display:none}
+.intro h1{font-size:var(--text-3xl);margin-bottom:.5rem}
+.eyebrow{
+  display:inline-block;font-size:var(--text-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-dark);background:var(--accent-soft);padding:.28rem .6rem;border-radius:var(--r-full);margin-bottom:.7rem;
+}
+.intro p{color:var(--ink-2);margin-top:.6rem;max-width:68ch}
+.intro-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:var(--md)}
+.tag{font-size:var(--text-xs);background:var(--teal-soft);color:var(--teal);border-radius:var(--r-full);padding:.3rem .65rem;font-weight:600}
+
+.panel{padding:var(--lg);display:none}
+.panel.active{display:block;animation:rise var(--t)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel-head{border-bottom:1px solid var(--border);padding-bottom:var(--md);margin-bottom:var(--lg)}
+.panel-kicker{font-size:var(--text-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.panel-head h2{font-size:var(--text-2xl);margin-top:.25rem}
+.panel-head p{color:var(--ink-2);font-size:var(--text-sm);margin-top:.4rem;max-width:64ch}
+
+/* ---------- Perguntas ---------- */
+.q{padding:var(--md) 0;border-top:1px dashed var(--border)}
+.q:first-of-type{border-top:none;padding-top:0}
+.q.hidden{display:none}
+.q-head{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:.7rem}
+.q-num{
+  flex:none;min-width:28px;height:28px;padding:0 .35rem;border-radius:var(--r-full);
+  display:grid;place-items:center;font-family:var(--font-display);font-size:.72rem;font-weight:700;
+  color:var(--accent-dark);background:var(--accent-soft);border:1px solid hsla(14,84%,52%,.25);
+}
+.q-label{font-weight:600;font-size:var(--text-lg);line-height:1.35;color:var(--ink)}
+.req{color:var(--accent);margin-left:.15rem}
+.q-hint{font-size:var(--text-sm);color:var(--ink-3);margin-top:.25rem}
+.q-body{padding-left:calc(28px + .7rem)}
+@media (max-width:520px){.q-body{padding-left:0}}
+
+input[type=text],input[type=tel],input[type=email],input[type=url],input[type=number],input[type=date],input[type=time],textarea,select{
+  width:100%;font:inherit;color:var(--ink);background:var(--surface-2);
+  border:1px solid var(--border-2);border-radius:var(--r-md);padding:.7rem .85rem;transition:var(--t);
+}
+input::placeholder,textarea::placeholder{color:var(--ink-3)}
+input:hover,textarea:hover{border-color:var(--ink-3)}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px hsla(14,84%,52%,.13)}
+textarea{min-height:104px;resize:vertical;line-height:1.55}
+input[type=number]{max-width:260px}
+input[type=date],input[type=time]{max-width:240px}
+
+.opts{display:grid;gap:.5rem}
+.opts.grid2{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.opt{
+  display:flex;align-items:flex-start;gap:.6rem;padding:.62rem .8rem;cursor:pointer;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);transition:var(--t);
+}
+.opt:hover{border-color:var(--border-2);background:#fff}
+.opt:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px hsla(14,84%,52%,.2)}
+.opt input{position:absolute;opacity:0;width:0;height:0}
+.mark{
+  flex:none;width:19px;height:19px;margin-top:.15rem;border:2px solid var(--border-2);
+  background:#fff;transition:var(--t);display:grid;place-items:center;
+}
+.opt.radio .mark{border-radius:50%}
+.opt.check .mark{border-radius:5px}
+.mark::after{content:"";opacity:0;transition:var(--t)}
+.opt.radio .mark::after{width:9px;height:9px;border-radius:50%;background:#fff}
+.opt.check .mark::after{width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.opt.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px hsla(14,84%,52%,.25)}
+.opt.on .mark{border-color:var(--accent);background:var(--accent)}
+.opt.on .mark::after{opacity:1}
+.opt-txt{font-size:var(--text-sm);line-height:1.45}
+.other-wrap{margin-top:.55rem;display:none}
+.other-wrap.on{display:block;animation:rise var(--t)}
+
+.na-toggle{display:flex;align-items:center;gap:.6rem;margin-top:.55rem;flex-wrap:wrap}
+.field-err{display:none;margin-top:.5rem;font-size:var(--text-sm);color:var(--err);font-weight:600}
+.q.invalid .field-err{display:block}
+.q.invalid input:not([type=radio]):not([type=checkbox]),.q.invalid textarea{border-color:var(--err);background:var(--err-bg)}
+.q.invalid .q-num{background:var(--err-bg);color:var(--err);border-color:hsla(2,72%,50%,.35)}
+
+.declara{background:var(--teal-soft);border:1px solid hsla(188,45%,70%,.5);border-radius:var(--r-md);padding:var(--md);margin-bottom:var(--md)}
+.declara p{font-size:var(--text-sm);color:var(--teal)}
+
+/* ---------- Navegação ---------- */
+.nav{display:flex;gap:.7rem;justify-content:space-between;align-items:center;margin-top:var(--xl);padding-top:var(--md);border-top:1px solid var(--border);flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.72rem 1.15rem;min-height:46px;border-radius:var(--r-md);border:1px solid transparent;
+  font-family:var(--font-display);font-size:var(--text-sm);font-weight:600;cursor:pointer;transition:var(--t);
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 16px hsla(14,84%,52%,.28)}
+.btn-primary:hover{background:var(--accent-dark);box-shadow:0 8px 22px hsla(14,84%,52%,.34)}
+.btn-ghost{background:var(--surface);border-color:var(--border-2);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--ink-3);color:var(--ink);background:#fff}
+.btn-zap{background:var(--zap);color:#fff;box-shadow:0 6px 16px hsla(145,63%,38%,.3)}
+.btn-zap:hover{background:var(--zap-dark)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:hsl(188,62%,22%)}
+.btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-lg{padding:.95rem 1.5rem;min-height:54px;font-size:var(--text-base)}
+.nav-right{display:flex;gap:.6rem;flex-wrap:wrap}
+
+/* ---------- Revisão ---------- */
+.rev-sec{margin-bottom:var(--lg)}
+.rev-sec h3{color:var(--accent-dark);text-transform:uppercase;letter-spacing:.08em;font-size:var(--text-xs);font-weight:700;margin-bottom:.6rem;padding-bottom:.35rem;border-bottom:1px solid var(--border)}
+.rev-item{display:grid;gap:.15rem;padding:.5rem 0;border-bottom:1px dotted var(--border)}
+@media (min-width:768px){.rev-item{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--md);align-items:baseline}}
+.rev-q{font-size:var(--text-sm);color:var(--ink-2)}
+.rev-a{font-size:var(--text-sm);font-weight:600;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.rev-a.empty{color:var(--ink-3);font-weight:400;font-style:italic}
+.summary-grid{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:var(--lg)}
+.stat{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);padding:.8rem .9rem}
+.stat b{display:block;font-family:var(--font-display);font-size:var(--text-2xl);color:var(--accent-dark);line-height:1.1}
+.stat span{font-size:var(--text-xs);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.actions{display:grid;gap:.7rem;margin-top:var(--lg)}
+@media (min-width:640px){.actions{grid-template-columns:1fr 1fr}}
+.actions .span2{grid-column:1/-1}
+.note{font-size:var(--text-xs);color:var(--ink-3);margin-top:.8rem;line-height:1.5}
+.alert{display:none;gap:.6rem;align-items:flex-start;background:var(--err-bg);border:1px solid hsla(2,72%,50%,.3);color:var(--err);border-radius:var(--r-md);padding:.8rem;font-size:var(--text-sm);font-weight:600;margin-bottom:var(--md)}
+.alert.on{display:flex}
+
+/* ---------- Toast ---------- */
+.toasts{position:fixed;right:var(--md);bottom:var(--md);z-index:99;display:flex;flex-direction:column;gap:.5rem;max-width:min(360px,calc(100vw - 2rem))}
+.toast{
+  background:var(--ink);color:#fff;border-radius:var(--r-md);padding:.75rem .95rem;font-size:var(--text-sm);
+  box-shadow:var(--sh-lg);display:flex;gap:.55rem;align-items:flex-start;animation:pop var(--t);
+}
+.toast.ok{background:hsl(145,45%,22%)}
+.toast.err{background:hsl(2,60%,34%)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+
+@media (max-width:560px){
+  .topbar-in{flex-wrap:nowrap;padding:.6rem .8rem}
+  .brand-txt span{display:none}
+  .save-chip{padding:.3rem .55rem}
+  .save-chip #saveTxt{display:none}
+  .save-chip.on #saveTxt{display:inline}
+  .progress-wrap{padding:0 .8rem .6rem}
+}
+footer.foot{max-width:1180px;margin:0 auto;padding:0 var(--md) var(--xl);color:var(--ink-3);font-size:var(--text-xs);text-align:center}
+
+@media print{
+  .topbar,.stepnav,.nav,.actions,.toasts,.intro-tags{display:none!important}
+  body{background:#fff}
+  .panel{display:block!important;page-break-inside:avoid}
+  .card{box-shadow:none;border:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark">BR</div>
+      <div class="brand-txt">
+        <strong>Briefing de Campanha</strong>
+        <span>Convite para evento via base de leads</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="save-chip" id="saveChip"><span class="save-dot"></span><span id="saveTxt">Rascunho automático</span></span>
+      <button class="btn btn-ghost" id="btnReset" type="button" title="Apagar todas as respostas salvas">Limpar</button>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="progLabel">Seção 1 de 13</span>
+      <span id="progPct">0% preenchido</span>
+    </div>
+    <div class="progress-track"><div class="progress-bar" id="progBar"></div></div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="stepnav" aria-label="Seções do formulário">
+    <p class="stepnav-title">Seções</p>
+    <ul class="steps" id="steps"></ul>
+  </nav>
+
+  <main>
+    <section class="card intro">
+      <span class="eyebrow">Formulário de briefing</span>
+      <h1>Campanha de convite para evento via base de leads</h1>
+      <p>Este formulário reúne as informações necessárias para planejarmos a campanha automatizada de convite para o seu evento.</p>
+      <p>As respostas nos ajudam a dimensionar a base de contatos, o período da campanha, a quantidade de abordagens, a cadência no CRM, os materiais necessários e as responsabilidades de cada parte.</p>
+      <div class="intro-tags">
+        <span class="tag">80 perguntas</span>
+        <span class="tag">12 blocos</span>
+        <span class="tag">~15 minutos</span>
+        <span class="tag">Respostas salvas no navegador</span>
+      </div>
+    </section>
+
+    <form class="card" id="form" novalidate>
+      <div id="panels"></div>
+    </form>
+  </main>
+</div>
+
+<footer class="foot">
+  <p>As respostas ficam salvas apenas neste navegador até o envio. Ao finalizar, o PDF é baixado automaticamente e o resumo segue para o WhatsApp.</p>
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+const WHATSAPP = "5511998650424";
+
+/* ============================================================
+   SCHEMA — 12 blocos + declaração final (80 perguntas)
+   ============================================================ */
+const SECTIONS = [
+{
+  id:"contratante", title:"Dados do contratante",
+  desc:"Quem responde pelo projeto e como falamos com essa pessoa no dia a dia.",
+  qs:[
+    {n:1,  label:"Nome da empresa ou responsável pelo projeto", type:"text", required:true, ph:"Ex.: Instituto Aurora / Marina Prado"},
+    {n:2,  label:"Nome e cargo da pessoa responsável pela campanha", type:"text", required:true, ph:"Ex.: Marina Prado — Coordenadora de Marketing"},
+    {n:3,  label:"Telefone/WhatsApp para contato", type:"tel", required:true, ph:"(11) 99999-0000"},
+    {n:4,  label:"E-mail para contato", type:"email", required:true, ph:"nome@empresa.com.br"}
+  ]
+},
+{
+  id:"evento", title:"Informações sobre o evento",
+  desc:"O que será realizado, quando, onde e qual resultado o evento precisa entregar.",
+  qs:[
+    {n:5,  label:"Qual é o nome do evento?", type:"text", required:true, ph:"Ex.: Encontro de Lideranças 2026"},
+    {n:6,  label:"Qual é o principal objetivo do evento?", type:"radio", required:true,
+      opts:["Venda de ingressos","Captação de inscrições gratuitas","Geração de leads","Divulgação de marca ou produto","Confirmação de presença","Convite para clientes e parceiros","Outro"]},
+    {n:7,  label:"Descreva brevemente o evento e a proposta apresentada ao público.", type:"textarea",
+      ph:"Tema, formato das atividades, quem sobe ao palco, o que a pessoa leva de lá..."},
+    {n:8,  label:"Qual é a data do evento?", type:"date", required:true},
+    {n:9,  label:"Qual é o horário do evento?", type:"time", hint:"Se houver mais de um turno, descreva no campo 7."},
+    {n:10, label:"Qual será o formato do evento?", type:"radio", required:true, opts:["Presencial","Online","Híbrido"]},
+    {n:11, label:"Caso seja presencial, informe o endereço completo.", type:"text",
+      ph:"Rua, número, complemento, bairro, cidade e estado", showIf:{q:10, vals:["Presencial","Híbrido"]}},
+    {n:12, label:"Existe um site, landing page ou link de inscrição?", type:"radio",
+      opts:["Sim","Ainda está sendo desenvolvido","Não será necessário"]},
+    {n:13, label:"Informe o link da página ou do formulário de inscrição, caso já esteja disponível.", type:"text",
+      ph:"https://", showIf:{q:12, vals:["Sim","Ainda está sendo desenvolvido"]}},
+    {n:14, label:"O evento é gratuito ou pago?", type:"radio", opts:["Gratuito","Pago","Possui opções gratuitas e pagas"]},
+    {n:15, label:"Caso seja pago, informe os valores, lotes, condições e formas de pagamento.", type:"textarea",
+      ph:"1º lote R$ 000 até 00/00, 2º lote R$ 000, parcelamento em até 0x...", showIf:{q:14, vals:["Pago","Possui opções gratuitas e pagas"]}},
+    {n:16, label:"Existe uma meta de inscrições, vendas ou confirmações? Qual?", type:"text", ph:"Ex.: 300 inscrições confirmadas"}
+  ]
+},
+{
+  id:"base", title:"Base de leads",
+  desc:"Tamanho, qualidade e origem dos contatos que vão receber o convite.",
+  qs:[
+    {n:17, label:"A base de leads já está pronta para utilização?", type:"radio",
+      opts:["Sim, está completa e organizada","Está pronta, mas precisa ser revisada","Está parcialmente pronta","Ainda será construída","Precisaremos de ajuda para organizar a base"]},
+    {n:18, label:"Quantos contatos únicos existem atualmente na base?", type:"number", ph:"0", unit:"contatos"},
+    {n:19, label:"Quantos contatos da base você deseja incluir nesta campanha?", type:"number", ph:"0", unit:"contatos"},
+    {n:20, label:"A base contém quais informações?", type:"check",
+      opts:["Nome","Telefone","WhatsApp","E-mail","Empresa","Cargo ou profissão","Cidade","Histórico de relacionamento","Origem do contato","Interesse ou segmento","Outras informações"]},
+    {n:21, label:"Em qual formato a base será entregue?", type:"radio",
+      opts:["Excel","CSV","Google Planilhas","Exportação de outro CRM","Acesso direto ao CRM","Outro formato"]},
+    {n:22, label:"Os contatos já conhecem a empresa, o evento ou a pessoa responsável pelo convite?", type:"radio",
+      opts:["Sim, todos já tiveram algum relacionamento","Parte da base já conhece","A maioria ainda não conhece","Não sabemos"]},
+    {n:23, label:"Qual é a origem principal desses contatos?", type:"check",
+      opts:["Clientes atuais","Ex-clientes","Pessoas que solicitaram informações","Participantes de eventos anteriores","Formulários ou landing pages","Networking","Indicações","Lista comercial","Redes sociais","Outra origem"]},
+    {n:24, label:"A empresa possui registro da origem e da autorização para utilização dos dados em comunicações?", type:"radio",
+      opts:["Sim","Parcialmente","Não","Preciso verificar"]},
+    {n:25, label:"Existem contatos que obrigatoriamente devem ser excluídos da campanha?", type:"radio",
+      opts:["Sim","Não","Ainda será verificado"]},
+    {n:26, label:"A base precisa ser limpa, organizada, segmentada ou remover contatos duplicados antes da campanha?", type:"check",
+      opts:["Não","Remover duplicidades","Corrigir formatação de telefones","Separar por cidade ou região","Separar por perfil ou interesse","Remover contatos inválidos","Identificar contatos que não desejam receber mensagens","Outro tratamento"]}
+  ]
+},
+{
+  id:"volume", title:"Volume de contatos e disparos",
+  desc:"Ritmo diário e semanal de abordagens, dias e horários liberados para o envio.",
+  qs:[
+    {n:27, label:"Quantos leads únicos você deseja contatar por dia?", type:"number", ph:"0", unit:"leads/dia"},
+    {n:28, label:"Quantos novos leads deverão entrar na campanha por semana?", type:"number", ph:"0", unit:"leads/semana"},
+    {n:29, label:"Quantos leads únicos deverão ser contatados durante todo o mês?", type:"number", ph:"0", unit:"leads/mês"},
+    {n:30, label:"Existe um limite máximo de mensagens que poderão ser enviadas por dia?", type:"radio",
+      opts:["Sim","Não","Preciso de orientação para definir"]},
+    {n:31, label:"Caso exista, qual é o limite diário de mensagens?", type:"number", ph:"0", unit:"mensagens/dia", showIf:{q:30, vals:["Sim"]}},
+    {n:32, label:"Em quais dias da semana os contatos poderão ser realizados?", type:"check",
+      opts:["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"]},
+    {n:33, label:"Em quais horários as mensagens poderão ser enviadas?", type:"check",
+      opts:["Manhã","Tarde","Noite","Horário comercial","Horário personalizado"]},
+    {n:34, label:"Existe algum dia ou horário em que os contatos não devem receber mensagens?", type:"textarea",
+      ph:"Ex.: nada antes das 9h, nada depois das 20h, domingos e feriados fora."}
+  ]
+},
+{
+  id:"periodo", title:"Período da campanha",
+  desc:"Quando os convites começam, quanto tempo a operação roda e o que muda no meio do caminho.",
+  qs:[
+    {n:35, label:"Qual é a data prevista para o início da campanha?", type:"date"},
+    {n:36, label:"Qual é a data prevista para o encerramento da campanha?", type:"date"},
+    {n:37, label:"Quanto tempo antes do evento você deseja iniciar os convites?", type:"radio",
+      opts:["Menos de uma semana antes","Entre uma e duas semanas antes","Entre duas e quatro semanas antes","Entre um e dois meses antes","Mais de dois meses antes","Preciso de uma recomendação"]},
+    {n:38, label:"Qual será a duração aproximada da campanha?", type:"radio",
+      opts:["Até 7 dias","De 8 a 15 dias","De 16 a 30 dias","Um mês completo","Mais de um mês","Ainda não foi definido"]},
+    {n:39, label:"A campanha deverá continuar até a data do evento?", type:"radio",
+      opts:["Sim","Não","Apenas até atingir a meta","Ainda não foi definido"]},
+    {n:40, label:"Existe alguma mudança de lote, preço, benefício ou condição durante a campanha?", type:"radio", opts:["Sim","Não"]},
+    {n:41, label:"Caso exista, informe as datas e as mudanças previstas.", type:"textarea",
+      ph:"Ex.: 2º lote a partir de 00/00, brinde encerra em 00/00...", showIf:{q:40, vals:["Sim"]}}
+  ]
+},
+{
+  id:"canais", title:"Canais de contato",
+  desc:"Por onde o convite sai, com qual ferramenta e quem responde quem levantar a mão.",
+  qs:[
+    {n:42, label:"Por quais canais os leads deverão ser contatados?", type:"check",
+      opts:["WhatsApp","E-mail","SMS","Ligação","Instagram","Outro canal"]},
+    {n:43, label:"A campanha será enviada por qual número, conta ou perfil?", type:"text", ph:"Ex.: (11) 90000-0000 — WhatsApp Business da empresa"},
+    {n:44, label:"A ferramenta de disparo automático já está disponível?", type:"radio",
+      opts:["Sim, já está configurada","Existe, mas precisa ser configurada","Ainda será contratada","Desejo que a agência indique ou configure a ferramenta"]},
+    {n:45, label:"Qual ferramenta ou CRM será utilizado?", type:"text", ph:"Ex.: Kommo, RD Station, HubSpot, Pipedrive..."},
+    {n:46, label:"Quem será responsável pelo atendimento quando o lead responder?", type:"radio",
+      opts:["Equipe do contratante","Equipe da agência","Responsabilidade compartilhada","Ainda será definido"]},
+    {n:47, label:"Em quanto tempo, idealmente, as respostas dos leads deverão ser atendidas?", type:"radio",
+      opts:["Imediatamente","Em até 15 minutos","Em até 30 minutos","Em até 1 hora","Em até 4 horas","Em até 1 dia útil"]}
+  ]
+},
+{
+  id:"cadencia", title:"Cadência de contato no CRM",
+  desc:"Quantas vezes falamos com cada lead, em que intervalo e como o funil é classificado.",
+  qs:[
+    {n:48, label:"Quantas tentativas de contato cada lead deverá receber antes de ser encerrado ou descartado?", type:"radio",
+      opts:["1 tentativa","2 tentativas","3 tentativas","4 tentativas","5 tentativas","6 tentativas","De 7 a 10 tentativas","Desejo que a agência recomende uma cadência"]},
+    {n:49, label:"Qual deverá ser o intervalo entre as tentativas?", type:"radio",
+      opts:["No mesmo dia","1 dia","2 dias","3 dias","5 dias","7 dias","Intervalos diferentes em cada etapa","Desejo que a agência recomende"]},
+    {n:50, label:"Quais etapas você gostaria de ter na cadência?", type:"check",
+      opts:["Primeiro convite","Reforço do convite","Apresentação dos benefícios","Envio de depoimento ou prova social","Envio de arte","Envio de vídeo","Aviso de mudança de lote ou preço","Aviso de últimas vagas","Lembrete de encerramento das inscrições","Confirmação de inscrição","Lembrete próximo à data do evento","Mensagem pós-evento","Outra etapa"]},
+    {n:51, label:"Quando o lead deverá sair automaticamente da cadência?", type:"check",
+      opts:["Quando responder à mensagem","Quando confirmar interesse","Quando realizar a inscrição","Quando comprar o ingresso","Quando informar que não tem interesse","Quando solicitar que não deseja receber mensagens","Após atingir o número máximo de tentativas","Outro critério"]},
+    {n:52, label:"Como os leads deverão ser classificados no CRM?", type:"check",
+      opts:["Novo contato","Mensagem enviada","Aguardando resposta","Demonstrou interesse","Solicitou mais informações","Inscrição iniciada","Inscrição confirmada","Ingresso comprado","Não tem interesse","Não respondeu","Contato inválido","Não deseja receber mensagens","Outro status"]},
+    {n:53, label:"O lead que não responder poderá ser incluído em campanhas futuras?", type:"radio",
+      opts:["Sim","Não","Dependerá da quantidade de tentativas","Dependerá do perfil do lead","Ainda será definido"]}
+  ]
+},
+{
+  id:"mensagens", title:"Pitches e mensagens",
+  desc:"Quem escreve, quais peças de texto entram na cadência e como a marca fala.",
+  qs:[
+    {n:54, label:"Quem será responsável pela criação dos pitches, mensagens e textos da campanha?", type:"radio",
+      opts:["O contratante entregará todos os textos prontos","A agência criará todos os textos","O contratante enviará uma base e a agência fará os ajustes","A criação será feita em conjunto"]},
+    {n:55, label:"Quais tipos de mensagens deverão ser produzidos?", type:"check",
+      opts:["Primeiro convite","Mensagem de apresentação","Follow-up para quem não respondeu","Resposta para quem demonstrar interesse","Resposta para dúvidas frequentes","Mensagem com link de inscrição","Mensagem de urgência ou últimas vagas","Mensagem de mudança de lote","Confirmação da inscrição","Lembrete antes do evento","Mensagem pós-evento","Outro tipo de mensagem"]},
+    {n:56, label:"Qual deve ser o tom de voz das mensagens?", type:"radio",
+      opts:["Formal e institucional","Profissional e próximo","Leve e descontraído","Exclusivo e sofisticado","Direto e comercial","Emocional e inspirador","Outro"]},
+    {n:57, label:"Existe alguma palavra, promessa, abordagem ou informação que não deve ser utilizada?", type:"textarea",
+      ph:"Termos proibidos, promessas que não podemos fazer, assuntos sensíveis..."},
+    {n:58, label:"As mensagens deverão ser personalizadas com informações do lead?", type:"check",
+      opts:["Nome","Empresa","Cargo ou profissão","Cidade","Interesse anterior","Histórico de relacionamento","Não será necessária personalização","Outro dado"]}
+  ]
+},
+{
+  id:"materiais", title:"Artes, vídeos e materiais",
+  desc:"Peças que acompanham as mensagens e quem produz cada uma delas.",
+  qs:[
+    {n:59, label:"Quais formatos de conteúdo serão utilizados na campanha?", type:"check",
+      opts:["Apenas textos","Textos e artes estáticas","Textos e vídeos","Textos, artes e vídeos","Áudios","PDF ou apresentação","Link para página de inscrição","Outro formato"]},
+    {n:60, label:"Quem fornecerá as artes da campanha?", type:"radio",
+      opts:["O contratante entregará as artes prontas","A agência deverá criar as artes","O contratante enviará materiais para a agência adaptar","Ainda será definido","Não haverá artes"]},
+    {n:61, label:"Quem fornecerá os vídeos?", type:"radio",
+      opts:["O contratante entregará os vídeos prontos","O contratante enviará as gravações e a agência fará a edição","A agência deverá criar e editar os vídeos","Ainda será definido","Não haverá vídeos"]},
+    {n:62, label:"Quantas artes serão necessárias durante a campanha?", type:"numna", ph:"0", unit:"artes"},
+    {n:63, label:"Quantos vídeos serão necessários durante a campanha?", type:"numna", ph:"0", unit:"vídeos"},
+    {n:64, label:"Caso existam vídeos, qual é o tipo de trabalho necessário?", type:"check",
+      opts:["Apenas cortes","Legendas","Trilha sonora","Tratamento de áudio","Correção de cor","Inserção de logotipo","Animações e elementos gráficos","Roteiro","Gravação","Criação completa","Outro serviço"],
+      showIf:{q:61, notVals:["Não haverá vídeos"]}},
+    {n:65, label:"A identidade visual do evento já está definida?", type:"radio",
+      opts:["Sim","Parcialmente","Não","A agência deverá desenvolver"]},
+    {n:66, label:"Quais materiais já estão disponíveis?", type:"check",
+      opts:["Logotipo","Manual da marca","Cores e fontes","Fotografias","Vídeos","Textos institucionais","Programação do evento","Informações sobre palestrantes","Depoimentos","Página de inscrição","Nenhum material","Outros materiais"]}
+  ]
+},
+{
+  id:"aprovacoes", title:"Aprovações e operação",
+  desc:"Quem aprova, em quanto tempo e como os relatórios chegam até você.",
+  qs:[
+    {n:67, label:"Quem será responsável por aprovar os textos, artes e vídeos?", type:"text", ph:"Nome e cargo de quem dá a palavra final"},
+    {n:68, label:"Qual é o prazo médio disponível para aprovação dos materiais?", type:"radio",
+      opts:["Até 2 horas","Até 4 horas","Até 1 dia útil","Até 2 dias úteis","Mais de 2 dias úteis"]},
+    {n:69, label:"Quantas rodadas de ajustes você considera necessárias para cada material?", type:"radio",
+      opts:["1 rodada","2 rodadas","3 rodadas","Ainda não foi definido"]},
+    {n:70, label:"A campanha poderá iniciar somente depois da aprovação formal de todas as mensagens e materiais?", type:"radio",
+      opts:["Sim","Não","Poderá começar com aprovação parcial por etapas"]},
+    {n:71, label:"Quem deverá receber os relatórios da campanha?", type:"text", ph:"Nomes e e-mails"},
+    {n:72, label:"Com qual frequência você gostaria de receber os relatórios?", type:"radio",
+      opts:["Diário","A cada dois dias","Semanal","Quinzenal","Apenas no encerramento","Acompanhamento em tempo real pelo CRM"]}
+  ]
+},
+{
+  id:"indicadores", title:"Indicadores e resultados",
+  desc:"O que será medido e qual número define o sucesso da operação.",
+  qs:[
+    {n:73, label:"Quais resultados deverão ser acompanhados?", type:"check",
+      opts:["Quantidade de leads contatados","Quantidade total de mensagens enviadas","Mensagens entregues","Mensagens não entregues","Respostas recebidas","Leads interessados","Leads que solicitaram mais informações","Cliques no link","Inscrições realizadas","Ingressos vendidos","Leads sem resposta","Pedidos para não receber mais mensagens","Taxa de conversão","Outro indicador"]},
+    {n:74, label:"Qual é a principal meta da campanha?", type:"text", ph:"Ex.: 300 inscrições confirmadas até 00/00"},
+    {n:75, label:"Existe uma meta mínima considerada satisfatória?", type:"text", ph:"Ex.: 180 inscrições"}
+  ]
+},
+{
+  id:"investimento", title:"Investimento e observações",
+  desc:"Faixa de investimento prevista e qualquer detalhe que ainda não foi perguntado.",
+  qs:[
+    {n:76, label:"Existe um orçamento previsto para a operação?", type:"radio",
+      opts:["Sim","Ainda não foi definido","Gostaria de receber opções de orçamento"]},
+    {n:77, label:"Caso exista, informe a faixa de investimento disponível.", type:"radio",
+      opts:["Até R$ 1.000","De R$ 1.001 a R$ 2.500","De R$ 2.501 a R$ 5.000","De R$ 5.001 a R$ 10.000","Acima de R$ 10.000","Prefiro informar posteriormente"],
+      showIf:{q:76, vals:["Sim"]}},
+    {n:78, label:"Existe alguma informação, necessidade ou condição adicional que devemos considerar?", type:"textarea",
+      ph:"Restrições, prazos internos, aprovações jurídicas, integrações..."}
+  ]
+},
+{
+  id:"declaracao", title:"Declaração final",
+  desc:"Duas confirmações necessárias para seguirmos com o planejamento e a proposta.",
+  declara:"Ao marcar as duas confirmações abaixo, você autoriza o uso das informações deste briefing para a elaboração do planejamento e da proposta comercial, e assume a responsabilidade sobre a base de contatos utilizada na campanha.",
+  qs:[
+    {n:79, label:"Confirmo que as informações fornecidas neste formulário poderão ser utilizadas para elaboração do planejamento e da proposta comercial da campanha.",
+      type:"consent", required:true, opts:["Confirmo"]},
+    {n:80, label:"Confirmo que a base disponibilizada para a campanha é de responsabilidade do contratante e que sua utilização deverá respeitar as regras aplicáveis de proteção de dados, comunicação e descadastramento.",
+      type:"consent", required:true, opts:["Confirmo"]}
+  ]
+}
+];
+
+/* ============================================================
+   ESTADO
+   ============================================================ */
+const STORE_KEY = "briefing-campanha-evento-v1";
+const ALL_QS = SECTIONS.flatMap(s => s.qs);
+const Q = Object.fromEntries(ALL_QS.map(q => [q.n, q]));
+let state = {};
+let other = {};
+let step = 0;
+let sent = false;
+const TOTAL_STEPS = SECTIONS.length + 1;
+
+const $  = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const needsSpecify = label => /^outr/i.test(label) || label === "Horário personalizado";
+
+/* ============================================================
+   RENDERIZAÇÃO
+   ============================================================ */
+function optionsMarkup(q){
+  const kind = q.type === "check" ? "check" : "radio";
+  const inputType = q.type === "check" ? "checkbox" : "radio";
+  const compact = q.opts.length >= 5 && q.opts.every(o => o.length <= 32);
+  const rows = q.opts.map((o,i) => `
+    <label class="opt ${kind}" data-opt="${esc(o)}">
+      <input type="${inputType}" name="q${q.n}" value="${esc(o)}" id="q${q.n}_${i}">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="opt-txt">${esc(o)}</span>
+    </label>`).join("");
+  const spec = q.opts.some(needsSpecify)
+    ? `<div class="other-wrap" data-other="${q.n}">
+         <input type="text" id="other${q.n}" placeholder="Especifique">
+       </div>` : "";
+  return `<div class="opts ${compact ? "grid2" : ""}" role="group" aria-labelledby="lbl${q.n}">${rows}</div>${spec}`;
+}
+
+function fieldMarkup(q){
+  const id = "q" + q.n;
+  const ph = q.ph ? ` placeholder="${esc(q.ph)}"` : "";
+  switch (q.type){
+    case "textarea": return `<textarea id="${id}"${ph}></textarea>`;
+    case "date":     return `<input type="date" id="${id}">`;
+    case "time":     return `<input type="time" id="${id}">`;
+    case "tel":      return `<input type="tel" id="${id}"${ph} autocomplete="tel">`;
+    case "email":    return `<input type="email" id="${id}"${ph} autocomplete="email">`;
+    case "number":   return `<input type="number" min="0" step="1" inputmode="numeric" id="${id}"${ph}>`;
+    case "numna":    return `<input type="number" min="0" step="1" inputmode="numeric" id="${id}"${ph}>
+      <div class="na-toggle">
+        <label class="opt check" data-na="${q.n}" style="max-width:260px">
+          <input type="checkbox" id="na${q.n}">
+          <span class="mark" aria-hidden="true"></span>
+          <span class="opt-txt">Ainda não definido</span>
+        </label>
+      </div>`;
+    case "consent":  return `<label class="opt check" data-consent="${q.n}">
+        <input type="checkbox" id="${id}" value="Confirmo">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="opt-txt"><strong>Confirmo</strong></span>
+      </label>`;
+    case "radio":
+    case "check":    return optionsMarkup(q);
+    default:         return `<input type="text" id="${id}"${ph}>`;
+  }
+}
+
+function questionMarkup(q){
+  return `
+  <div class="q" data-q="${q.n}" id="wrap${q.n}">
+    <div class="q-head">
+      <span class="q-num">${q.n}</span>
+      <div>
+        <div class="q-label" id="lbl${q.n}">${esc(q.label)}${q.required ? '<span class="req" title="Obrigatória">*</span>' : ""}</div>
+        ${q.hint ? `<div class="q-hint">${esc(q.hint)}</div>` : ""}
+      </div>
+    </div>
+    <div class="q-body">
+      ${fieldMarkup(q)}
+      ${q.unit ? `<div class="q-hint" style="margin-top:.35rem">Em ${esc(q.unit)}</div>` : ""}
+      <div class="field-err">Esta pergunta é obrigatória para seguirmos com o planejamento.</div>
+    </div>
+  </div>`;
+}
+
+function buildPanels(){
+  const html = SECTIONS.map((s,i) => `
+    <section class="panel" data-step="${i}" id="panel-${s.id}" aria-labelledby="h-${s.id}">
+      <div class="panel-head">
+        <div class="panel-kicker">Bloco ${i+1} de ${SECTIONS.length}</div>
+        <h2 id="h-${s.id}">${esc(s.title)}</h2>
+        <p>${esc(s.desc)}</p>
+      </div>
+      ${s.declara ? `<div class="declara"><p>${esc(s.declara)}</p></div>` : ""}
+      ${s.qs.map(questionMarkup).join("")}
+      ${navMarkup(i)}
+    </section>`).join("") + reviewPanelMarkup();
+  $("#panels").innerHTML = html;
+
+  $("#steps").innerHTML = SECTIONS.map((s,i) => `
+    <li><button type="button" class="step" data-goto="${i}">
+      <span class="step-num">${i+1}</span><span class="step-lbl">${esc(s.title)}</span>
+    </button></li>`).join("") + `
+    <li><button type="button" class="step" data-goto="${SECTIONS.length}">
+      <span class="step-num">✓</span><span class="step-lbl">Revisão e envio</span>
+    </button></li>`;
+}
+
+function navMarkup(i){
+  return `<div class="nav">
+    <button type="button" class="btn btn-ghost" data-prev ${i===0 ? "disabled" : ""}>← Voltar</button>
+    <div class="nav-right">
+      <button type="button" class="btn btn-primary" data-next>${i === SECTIONS.length-1 ? "Revisar respostas" : "Continuar"} →</button>
+    </div>
+  </div>`;
+}
+
+function reviewPanelMarkup(){
+  return `
+  <section class="panel" data-step="${SECTIONS.length}" id="panel-revisao" aria-labelledby="h-revisao">
+    <div class="panel-head">
+      <div class="panel-kicker">Última etapa</div>
+      <h2 id="h-revisao">Revisão e envio</h2>
+      <p>Confira as respostas antes de enviar. Ao confirmar, o PDF do briefing é baixado no seu dispositivo e o resumo abre no WhatsApp da nossa equipe.</p>
+    </div>
+    <div class="alert" id="revAlert"></div>
+    <div class="summary-grid" id="revStats"></div>
+    <div id="revBody"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-zap btn-lg span2" id="btnSend">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35.99 2.51c.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        Enviar no WhatsApp e baixar PDF
+      </button>
+      <button type="button" class="btn btn-teal" id="btnPdf">Baixar somente o PDF</button>
+      <button type="button" class="btn btn-ghost" id="btnCopy">Copiar briefing completo</button>
+    </div>
+    <p class="note" id="sendNote">O PDF é gerado neste dispositivo, com todas as 80 respostas. O WhatsApp recebe um resumo executivo — anexe o PDF na conversa para completar o envio.</p>
+    <div class="nav">
+      <button type="button" class="btn btn-ghost" data-prev>← Voltar</button>
+    </div>
+  </section>`;
+}
+
+/* ============================================================
+   LEITURA E ESCRITA DE VALORES
+   ============================================================ */
+function readField(q){
+  const el = document.getElementById("q"+q.n);
+  if (q.type === "check"){
+    return $$(`input[name="q${q.n}"]:checked`).map(i => i.value);
+  }
+  if (q.type === "radio"){
+    const c = $(`input[name="q${q.n}"]:checked`);
+    return c ? c.value : "";
+  }
+  if (q.type === "consent") return el && el.checked ? "Confirmo" : "";
+  if (q.type === "numna"){
+    const na = document.getElementById("na"+q.n);
+    if (na && na.checked) return "Ainda não definido";
+    return el ? el.value.trim() : "";
+  }
+  return el ? el.value.trim() : "";
+}
+
+function writeField(q, val){
+  const el = document.getElementById("q"+q.n);
+  if (q.type === "check"){
+    (Array.isArray(val) ? val : []).forEach(v => {
+      const i = $$(`input[name="q${q.n}"]`).find(x => x.value === v);
+      if (i) i.checked = true;
+    });
+  } else if (q.type === "radio"){
+    const i = $$(`input[name="q${q.n}"]`).find(x => x.value === val);
+    if (i) i.checked = true;
+  } else if (q.type === "consent"){
+    if (el) el.checked = val === "Confirmo";
+  } else if (q.type === "numna"){
+    const na = document.getElementById("na"+q.n);
+    if (val === "Ainda não definido"){ if (na) na.checked = true; if (el) el.disabled = true; }
+    else if (el) el.value = val || "";
+  } else if (el){
+    el.value = val || "";
+  }
+}
+
+function hasValue(n){
+  const v = state[n];
+  return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
+}
+
+/* Rótulo com o texto de "Outro" já incorporado */
+function answerText(n){
+  const q = Q[n], v = state[n];
+  const extra = other[n] ? String(other[n]).trim() : "";
+  const withExtra = s => (needsSpecify(s) && extra) ? `${s}: ${extra}` : s;
+  if (Array.isArray(v)) return v.map(withExtra).join(" • ");
+  if (!v) return "";
+  if (q.type === "date") return formatDate(v);
+  return withExtra(v);
+}
+
+function formatDate(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || "");
+}
+
+/* ============================================================
+   CONDICIONAIS, PROGRESSO E ESTADO VISUAL
+   ============================================================ */
+function isVisible(q){
+  if (!q.showIf) return true;
+  const dep = state[q.showIf.q];
+  const val = Array.isArray(dep) ? dep : [dep];
+  if (q.showIf.vals)    return val.some(v => q.showIf.vals.includes(v));
+  if (q.showIf.notVals) return !!dep && !val.some(v => q.showIf.notVals.includes(v));
+  return true;
+}
+
+function visibleQs(){ return ALL_QS.filter(isVisible); }
+
+function syncUI(){
+  ALL_QS.forEach(q => {
+    const wrap = document.getElementById("wrap"+q.n);
+    if (!wrap) return;
+    const vis = isVisible(q);
+    wrap.classList.toggle("hidden", !vis);
+  });
+
+  $$(".opt").forEach(l => {
+    const inp = l.querySelector("input");
+    if (inp) l.classList.toggle("on", inp.checked);
+  });
+
+  ALL_QS.filter(q => q.opts && q.opts.some(needsSpecify)).forEach(q => {
+    const box = $(`[data-other="${q.n}"]`);
+    if (!box) return;
+    const v = state[q.n];
+    const arr = Array.isArray(v) ? v : [v];
+    box.classList.toggle("on", arr.some(x => x && needsSpecify(x)));
+  });
+
+  const vis = visibleQs();
+  const done = vis.filter(q => hasValue(q.n)).length;
+  const pct = Math.round((done / vis.length) * 100);
+  $("#progBar").style.width = pct + "%";
+  $("#progPct").textContent = `${pct}% preenchido · ${done}/${vis.length}`;
+  $("#progLabel").textContent = step < SECTIONS.length
+    ? `Bloco ${step+1} de ${SECTIONS.length} — ${SECTIONS[step].title}`
+    : "Revisão e envio";
+
+  $$(".step").forEach((b,i) => {
+    b.setAttribute("aria-current", String(i === step));
+    if (i === step){
+      const trilha = b.parentElement.parentElement;
+      if (trilha.scrollWidth > trilha.clientWidth){
+        trilha.scrollTo({left: b.offsetLeft - trilha.clientWidth/2 + b.offsetWidth/2, behavior:"smooth"});
+      }
+    }
+    const sec = SECTIONS[i];
+    if (sec){
+      const qs = sec.qs.filter(isVisible);
+      b.classList.toggle("done", qs.length > 0 && qs.every(q => hasValue(q.n)));
+    }
+  });
+}
+
+/* ============================================================
+   PERSISTÊNCIA
+   ============================================================ */
+let saveTimer = null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try{
+      localStorage.setItem(STORE_KEY, JSON.stringify({state, other, step, ts: Date.now()}));
+      if (!visibleQs().some(q => hasValue(q.n))) return;   // nada preenchido ainda: sem aviso
+      const chip = $("#saveChip"); chip.classList.add("on");
+      $("#saveTxt").textContent = "Rascunho salvo";
+      setTimeout(() => { chip.classList.remove("on"); $("#saveTxt").textContent = "Rascunho automático"; }, 1800);
+    }catch(e){ /* navegação privada: segue sem salvar */ }
+  }, 450);
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    state = data.state || {};
+    other = data.other || {};
+    ALL_QS.forEach(q => { if (state[q.n] !== undefined) writeField(q, state[q.n]); });
+    Object.keys(other).forEach(n => { const el = document.getElementById("other"+n); if (el) el.value = other[n]; });
+    step = Math.min(data.step || 0, TOTAL_STEPS - 1);
+    return Object.keys(state).length > 0;
+  }catch(e){ return false; }
+}
+
+/* ============================================================
+   NAVEGAÇÃO E VALIDAÇÃO
+   ============================================================ */
+function goto(i, scroll=true){
+  step = Math.max(0, Math.min(i, TOTAL_STEPS - 1));
+  $$(".panel").forEach(p => p.classList.toggle("active", Number(p.dataset.step) === step));
+  $(".intro").classList.toggle("recolhida", step > 0);
+  if (step === SECTIONS.length) renderReview();
+  syncUI();
+  save();
+  if (scroll) window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function validateSection(i){
+  const sec = SECTIONS[i];
+  if (!sec) return [];
+  const bad = sec.qs.filter(q => q.required && isVisible(q) && !hasValue(q.n));
+  sec.qs.forEach(q => {
+    const w = document.getElementById("wrap"+q.n);
+    if (w) w.classList.toggle("invalid", bad.includes(q));
+  });
+  if (bad.length){
+    const first = document.getElementById("wrap"+bad[0].n);
+    if (first) first.scrollIntoView({behavior:"smooth", block:"center"});
+    toast(`Faltam ${bad.length} ${bad.length === 1 ? "resposta obrigatória" : "respostas obrigatórias"} neste bloco.`, "err");
+  }
+  return bad;
+}
+
+function validateAll(){
+  const bad = [];
+  SECTIONS.forEach((s,i) => s.qs.forEach(q => {
+    if (q.required && isVisible(q) && !hasValue(q.n)) bad.push({q, i});
+  }));
+  return bad;
+}
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+function toast(msg, kind=""){
+  const el = document.createElement("div");
+  el.className = "toast " + kind;
+  el.textContent = msg;
+  $("#toasts").appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transform = "translateY(10px)"; }, 3600);
+  setTimeout(() => el.remove(), 4000);
+}
+
+/* ============================================================
+   REVISÃO
+   ============================================================ */
+function renderReview(){
+  const vis = visibleQs();
+  const done = vis.filter(q => hasValue(q.n)).length;
+  const pend = validateAll();
+
+  $("#revStats").innerHTML = `
+    <div class="stat"><b>${done}</b><span>Respondidas</span></div>
+    <div class="stat"><b>${vis.length - done}</b><span>Em branco</span></div>
+    <div class="stat"><b>${Math.round(done/vis.length*100)}%</b><span>Preenchimento</span></div>
+    <div class="stat"><b>${pend.length}</b><span>Obrigatórias pendentes</span></div>`;
+
+  $("#revBody").innerHTML = SECTIONS.map((s,i) => {
+    const qs = s.qs.filter(isVisible);
+    if (!qs.length) return "";
+    return `<div class="rev-sec">
+      <h3>${i+1}. ${esc(s.title)}</h3>
+      ${qs.map(q => {
+        const a = answerText(q.n);
+        return `<div class="rev-item">
+          <span class="rev-q">${q.n}. ${esc(q.label)}</span>
+          <span class="rev-a ${a ? "" : "empty"}">${a ? esc(a) : "não respondida"}</span>
+        </div>`;
+      }).join("")}
+    </div>`;
+  }).join("");
+
+  const alert = $("#revAlert");
+  if (pend.length){
+    alert.classList.add("on");
+    alert.innerHTML = `<span>⚠</span><span>Faltam ${pend.length} ${pend.length===1?"resposta obrigatória":"respostas obrigatórias"}: ${
+      pend.slice(0,6).map(p => `pergunta ${p.q.n}`).join(", ")}${pend.length>6 ? " e outras" : ""}. Clique para corrigir.</span>`;
+    alert.style.cursor = "pointer";
+    alert.onclick = () => { goto(pend[0].i); setTimeout(() => validateSection(pend[0].i), 400); };
+  } else {
+    alert.classList.remove("on");
+    alert.onclick = null;
+  }
+}
+
+/* ============================================================
+   TEXTOS DE SAÍDA
+   ============================================================ */
+function meta(){
+  const now = new Date();
+  return {
+    empresa: state[1] || "Sem identificação",
+    responsavel: state[2] || "",
+    evento: state[5] || "Evento sem nome definido",
+    data: now.toLocaleDateString("pt-BR"),
+    hora: now.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"})
+  };
+}
+
+function fullText(){
+  const m = meta();
+  const linhas = [
+    "BRIEFING — CAMPANHA DE CONVITE PARA EVENTO",
+    `Contratante: ${m.empresa}`,
+    `Evento: ${m.evento}`,
+    `Preenchido em ${m.data} às ${m.hora}`,
+    ""
+  ];
+  SECTIONS.forEach((s,i) => {
+    const qs = s.qs.filter(isVisible);
+    if (!qs.length) return;
+    linhas.push(`--- ${i+1}. ${s.title.toUpperCase()} ---`);
+    qs.forEach(q => linhas.push(`${q.n}. ${q.label}\n${answerText(q.n) || "(não respondida)"}`));
+    linhas.push("");
+  });
+  return linhas.join("\n");
+}
+
+function whatsappText(){
+  const m = meta();
+  const A = n => answerText(n) || "não informado";
+  const vis = visibleQs();
+  const done = vis.filter(q => hasValue(q.n)).length;
+  const linha = (rot, val) => `${rot}: ${val}`;
+
+  const blocos = [
+    `*BRIEFING — CAMPANHA DE CONVITE PARA EVENTO*`,
+    `Recebido em ${m.data} às ${m.hora}`,
+    ``,
+    `*1. CONTRATANTE*`,
+    linha("Empresa/responsável", A(1)),
+    linha("Contato", A(2)),
+    linha("WhatsApp", A(3)),
+    linha("E-mail", A(4)),
+    ``,
+    `*2. EVENTO*`,
+    linha("Nome", A(5)),
+    linha("Objetivo", A(6)),
+    linha("Data e horário", `${A(8)} ${state[9] ? "às " + A(9) : ""}`.trim()),
+    linha("Formato", A(10)),
+    ...(hasValue(11) ? [linha("Local", A(11))] : []),
+    linha("Ingresso", A(14)),
+    ...(hasValue(13) ? [linha("Inscrição", A(13))] : []),
+    linha("Meta do evento", A(16)),
+    ``,
+    `*3. BASE E VOLUME*`,
+    linha("Situação da base", A(17)),
+    linha("Contatos na base", A(18)),
+    linha("Contatos nesta campanha", A(19)),
+    linha("Ritmo", `${A(27)}/dia · ${A(28)}/semana · ${A(29)}/mês`),
+    linha("Dias liberados", A(32)),
+    linha("Horários", A(33)),
+    ``,
+    `*4. PERÍODO*`,
+    linha("Início", A(35)),
+    linha("Encerramento", A(36)),
+    linha("Duração", A(38)),
+    ``,
+    `*5. CANAIS E CADÊNCIA*`,
+    linha("Canais", A(42)),
+    linha("Ferramenta/CRM", A(45)),
+    linha("Atendimento das respostas", A(46)),
+    linha("Tentativas por lead", A(48)),
+    linha("Intervalo", A(49)),
+    ``,
+    `*6. PRODUÇÃO*`,
+    linha("Textos", A(54)),
+    linha("Artes", `${A(60)} (${A(62)})`),
+    linha("Vídeos", `${A(61)} (${A(63)})`),
+    linha("Tom de voz", A(56)),
+    ``,
+    `*7. RESULTADOS E INVESTIMENTO*`,
+    linha("Meta principal", A(74)),
+    linha("Meta mínima", A(75)),
+    linha("Orçamento", A(76)),
+    ...(hasValue(77) ? [linha("Faixa", A(77))] : []),
+    ``,
+    `*DECLARAÇÕES*`,
+    `Uso das informações na proposta: ${state[79] ? "confirmado" : "pendente"}`,
+    `Responsabilidade sobre a base: ${state[80] ? "confirmado" : "pendente"}`,
+    ``,
+    `Respondidas ${done} de ${vis.length} perguntas. O PDF com o briefing completo foi baixado no dispositivo do contratante e deve ser anexado nesta conversa.`
+  ];
+  return blocos.join("\n");
+}
+
+function slug(s){
+  return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40) || "briefing";
+}
+
+function fileName(ext){
+  const d = new Date();
+  const dt = `${String(d.getDate()).padStart(2,"0")}-${String(d.getMonth()+1).padStart(2,"0")}-${d.getFullYear()}`;
+  return `Briefing-Campanha-${slug(state[1] || "contratante")}-${dt}.${ext}`;
+}
+
+/* ============================================================
+   PDF
+   ============================================================ */
+/* As fontes padrão do jsPDF cobrem Latin-1; travessões, aspas curvas e bullets
+   somem se forem enviados crus. Aqui eles viram equivalentes seguros. */
+function pdfSafe(v){
+  return String(v == null ? "" : v)
+    .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+    .replace(/[\u201C\u201D\u201E]/g, '"')
+    .replace(/[\u2010-\u2015]/g, "-")
+    .replace(/\u2022/g, "\u00b7")
+    .replace(/\u2026/g, "...")
+    .replace(/[\u2192\u21d2]/g, "->")
+    .replace(/[\u00a0\u2007\u202f]/g, " ")
+    .replace(/[^\x00-\xff]/g, "");
+}
+
+const RGB = { accent:[235,78,30], ink:[38,32,27], gray:[112,104,98], line:[222,214,206], teal:[27,84,94] };
+
+function buildPdf(){
+  if (!window.jspdf || !window.jspdf.jsPDF) return null;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm", format:"a4"});
+  const PW = 210, PH = 297, M = 16, W = PW - M*2;
+  const m = meta();
+  let y = 0;
+
+  // Cabeçalho
+  doc.setFillColor(...RGB.accent);
+  doc.rect(0, 0, PW, 34, "F");
+  doc.setTextColor(255,255,255);
+  doc.setFont("helvetica","bold").setFontSize(16);
+  doc.text("BRIEFING DE CAMPANHA", M, 15);
+  doc.setFont("helvetica","normal").setFontSize(10.5);
+  doc.text("Convite para evento via base de leads", M, 22.5);
+  doc.setFontSize(8.5);
+  doc.text(`${m.data} · ${m.hora}`, PW - M, 15, {align:"right"});
+  y = 44;
+
+  // Identificação
+  doc.setDrawColor(...RGB.line).setFillColor(250,247,244);
+  doc.roundedRect(M, y - 6, W, 26, 2, 2, "FD");
+  doc.setTextColor(...RGB.gray).setFont("helvetica","bold").setFontSize(7.5);
+  doc.text("CONTRATANTE", M + 5, y);
+  doc.text("EVENTO", M + W/2, y);
+  doc.setTextColor(...RGB.ink).setFont("helvetica","bold").setFontSize(11);
+  doc.text(doc.splitTextToSize(pdfSafe(m.empresa), W/2 - 10)[0], M + 5, y + 7);
+  doc.text(doc.splitTextToSize(pdfSafe(m.evento), W/2 - 10)[0], M + W/2, y + 7);
+  doc.setFont("helvetica","normal").setFontSize(8.5).setTextColor(...RGB.gray);
+  doc.text(doc.splitTextToSize(pdfSafe(m.responsavel || "-"), W/2 - 10)[0], M + 5, y + 13);
+  const contato = [state[3], state[4]].filter(Boolean).join("  ·  ") || "—";
+  doc.text(doc.splitTextToSize(pdfSafe(contato), W/2 - 10)[0], M + W/2, y + 13);
+  y += 30;
+
+  const pageBreak = need => {
+    if (y + need > PH - 18){ doc.addPage(); y = 22; return true; }
+    return false;
+  };
+
+  let vazias = 0;
+  SECTIONS.forEach((s, si) => {
+    const qs = s.qs.filter(isVisible);
+    const respondidas = qs.filter(q => hasValue(q.n));
+    vazias += qs.length - respondidas.length;
+    if (!respondidas.length) return;
+
+    pageBreak(20);
+    doc.setFillColor(...RGB.accent);
+    doc.rect(M, y - 3.5, 2.5, 6, "F");
+    doc.setTextColor(...RGB.ink).setFont("helvetica","bold").setFontSize(11);
+    doc.text(pdfSafe(`${si+1}. ${s.title.toUpperCase()}`), M + 6, y + 1);
+    y += 6;
+    doc.setDrawColor(...RGB.line).line(M, y, PW - M, y);
+    y += 6;
+
+    respondidas.forEach(q => {
+      doc.setFont("helvetica","normal").setFontSize(8.5);
+      const pergunta = doc.splitTextToSize(pdfSafe(`${q.n}. ${q.label}`), W);
+      doc.setFont("helvetica","bold").setFontSize(9.5);
+      const resposta = doc.splitTextToSize(pdfSafe(answerText(q.n)), W - 4);
+      const alturaBloco = pergunta.length * 3.9 + resposta.length * 4.5 + 4;
+
+      pageBreak(alturaBloco);
+      doc.setTextColor(...RGB.gray).setFont("helvetica","normal").setFontSize(8.5);
+      doc.text(pergunta, M, y);
+      y += pergunta.length * 3.9 + 1.2;
+      doc.setTextColor(...RGB.ink).setFont("helvetica","bold").setFontSize(9.5);
+      doc.text(resposta, M + 4, y);
+      y += resposta.length * 4.5 + 3.2;
+    });
+    y += 3;
+  });
+
+  // Declarações
+  pageBreak(30);
+  doc.setFillColor(240,248,249).setDrawColor(...RGB.line);
+  doc.roundedRect(M, y - 4, W, 22, 2, 2, "FD");
+  doc.setTextColor(...RGB.teal).setFont("helvetica","bold").setFontSize(8);
+  doc.text("DECLARAÇÕES DO CONTRATANTE", M + 5, y + 1);
+  doc.setFont("helvetica","normal").setFontSize(8);
+  doc.text(`[${state[79] ? "X" : " "}]  Autoriza o uso das informações no planejamento e na proposta comercial.`, M + 5, y + 7);
+  doc.text(`[${state[80] ? "X" : " "}]  Assume a responsabilidade sobre a base e as regras de proteção de dados.`, M + 5, y + 13);
+  y += 26;
+
+  if (vazias){
+    pageBreak(10);
+    doc.setTextColor(...RGB.gray).setFont("helvetica","italic").setFontSize(8);
+    doc.text(`${vazias} ${vazias === 1 ? "pergunta ficou" : "perguntas ficaram"} sem resposta neste briefing.`, M, y);
+  }
+
+  // Rodapé
+  const total = doc.internal.getNumberOfPages();
+  for (let p = 1; p <= total; p++){
+    doc.setPage(p);
+    doc.setDrawColor(...RGB.line).line(M, PH - 13, PW - M, PH - 13);
+    doc.setTextColor(...RGB.gray).setFont("helvetica","normal").setFontSize(7.5);
+    doc.text(pdfSafe(`Briefing de campanha \u00b7 ${m.empresa}`), M, PH - 8.5);
+    doc.text(`${p}/${total}`, PW - M, PH - 8.5, {align:"right"});
+  }
+  return doc;
+}
+
+const embutido = (() => { try { return window.self !== window.top; } catch(e){ return true; } })();
+
+/* Quando a página roda dentro do claude.ai, o download passa pelo host (o
+   sandbox bloqueia salvamentos iniciados pela própria página). Fora dele,
+   o caminho normal de âncora continua valendo. */
+const salvamentoDoHost = (window.claude && typeof window.claude.use === "function")
+  ? window.claude.use("downloads").catch(() => null)
+  : Promise.resolve(null);
+
+async function entregarArquivo(nome, blob){
+  const host = await salvamentoDoHost;
+  if (host){
+    try{
+      await host.save({ filename: nome, data: blob });
+      return true;
+    }catch(err){
+      if (err && err.code === "declined") return false;
+      if (err && ["rate_limited","bad_request","rejected_extension"].includes(err.code)){
+        toast("Não foi possível salvar o arquivo agora. Tente novamente.", "err");
+        return false;
+      }
+      // demais casos: segue para o download comum
+    }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  if (!host && embutido){
+    // Em iframes o download é inerte: abrimos o arquivo em outra aba para salvar.
+    try { window.open(URL.createObjectURL(blob), "_blank"); } catch(e){}
+  }
+  return true;
+}
+
+/* Devolve "pdf", "txt" (sem a biblioteca) ou "cancelado" (viewer recusou). */
+async function downloadPdf(){
+  const doc = buildPdf();
+  if (doc) return (await entregarArquivo(fileName("pdf"), doc.output("blob"))) ? "pdf" : "cancelado";
+  const ok = await entregarArquivo(fileName("txt"), new Blob([fullText()], {type:"text/plain;charset=utf-8"}));
+  if (ok) toast("Gerador de PDF indisponível. Baixamos o briefing em .txt — use Ctrl+P para salvar em PDF.", "err");
+  return ok ? "txt" : "cancelado";
+}
+
+/* ============================================================
+   ENVIO
+   ============================================================ */
+function whatsappUrl(){
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(whatsappText())}`;
+}
+
+async function submitBriefing(){
+  const pend = validateAll();
+  if (pend.length){
+    renderReview();
+    toast("Responda as perguntas obrigatórias antes de enviar.", "err");
+    $("#revAlert").scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  const url = whatsappUrl();
+  const win = window.open(url, "_blank");   // ainda dentro do clique, para não ser bloqueado
+  if (win) win.opener = null;
+  sent = true;
+
+  const arquivo = await downloadPdf();
+  const abrir = `<a href="${url}" target="_blank" rel="noopener" style="color:var(--zap);font-weight:700">`;
+
+  if (!win){
+    $("#sendNote").innerHTML = `O navegador bloqueou a abertura automática. ${abrir}Toque aqui para abrir o WhatsApp</a> e anexe o arquivo baixado.`;
+    toast("Permita pop-ups ou use o link que apareceu abaixo dos botões.", "err");
+    return;
+  }
+  if (arquivo === "cancelado"){
+    $("#sendNote").innerHTML = `WhatsApp aberto, mas o arquivo não foi salvo. Use o botão "Baixar somente o PDF" e anexe o arquivo na conversa. ${abrir}Reabrir o WhatsApp</a>`;
+    toast("WhatsApp aberto. O download do PDF foi cancelado.", "err");
+    return;
+  }
+  $("#sendNote").innerHTML = `Briefing enviado. ${arquivo === "pdf" ? "O PDF foi baixado no dispositivo" : "O arquivo do briefing foi baixado"} — anexe o arquivo na conversa do WhatsApp para nossa equipe receber tudo. ${abrir}Reabrir o WhatsApp</a>`;
+  toast("Arquivo baixado e WhatsApp aberto. Anexe o arquivo na conversa.", "ok");
+}
+
+/* ============================================================
+   EVENTOS
+   ============================================================ */
+function bind(){
+  const form = $("#form");
+
+  form.addEventListener("input", e => {
+    const t = e.target;
+    if (t.id && /^other\d+$/.test(t.id)){
+      other[t.id.replace("other","")] = t.value;
+      save(); return;
+    }
+    const wrap = t.closest("[data-q]");
+    if (!wrap) return;
+    const q = Q[wrap.dataset.q];
+    state[q.n] = readField(q);
+    wrap.classList.remove("invalid");
+    syncUI(); save();
+  });
+
+  form.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id && /^na\d+$/.test(t.id)){
+      const n = t.id.replace("na","");
+      const num = document.getElementById("q"+n);
+      num.disabled = t.checked;
+      if (t.checked) num.value = "";
+      state[n] = readField(Q[n]);
+      syncUI(); save(); return;
+    }
+    const wrap = t.closest("[data-q]");
+    if (!wrap) return;
+    const q = Q[wrap.dataset.q];
+    state[q.n] = readField(q);
+    wrap.classList.remove("invalid");
+    syncUI(); save();
+  });
+
+  form.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.tagName === "INPUT"){ e.preventDefault(); }
+  });
+
+  form.addEventListener("click", e => {
+    const next = e.target.closest("[data-next]");
+    const prev = e.target.closest("[data-prev]");
+    if (next){ if (!validateSection(step).length) goto(step + 1); return; }
+    if (prev){ goto(step - 1); return; }
+  });
+
+  $("#steps").addEventListener("click", e => {
+    const b = e.target.closest("[data-goto]");
+    if (b) goto(Number(b.dataset.goto));
+  });
+
+  $("#btnSend").addEventListener("click", submitBriefing);
+  $("#btnPdf").addEventListener("click", async () => { if (await downloadPdf() === "pdf") toast("PDF gerado com as respostas atuais.", "ok"); });
+
+  $("#btnCopy").addEventListener("click", async () => {
+    const txt = fullText();
+    try{
+      await navigator.clipboard.writeText(txt);
+      toast("Briefing completo copiado. Cole onde precisar.", "ok");
+    }catch(err){
+      const ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); toast("Briefing completo copiado.", "ok"); }
+      catch(e2){ toast("Não foi possível copiar neste navegador.", "err"); }
+      ta.remove();
+    }
+  });
+
+  $("#btnReset").addEventListener("click", () => {
+    if (!confirm("Apagar todas as respostas deste briefing? Esta ação não pode ser desfeita.")) return;
+    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+    state = {}; other = {}; sent = false;
+    $$("#form input, #form textarea").forEach(el => {
+      if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+      else { el.value = ""; el.disabled = false; }
+    });
+    $$(".q").forEach(q => q.classList.remove("invalid"));
+    goto(0);
+    toast("Formulário limpo. Pode começar do zero.", "ok");
+  });
+
+  window.addEventListener("beforeunload", e => {
+    if (!sent && Object.keys(state).length > 3){ e.preventDefault(); e.returnValue = ""; }
+  });
+}
+
+/* ============================================================
+   INÍCIO
+   ============================================================ */
+buildPanels();
+bind();
+const retomado = load();
+goto(step, false);
+if (retomado) toast("Retomamos o rascunho salvo neste navegador.", "ok");
+</script>
+</body>
+</html>
